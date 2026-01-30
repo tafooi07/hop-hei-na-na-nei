@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <table id="myTable"></table>
+
+    <script>
+        const header = document.createElement('h1');
+        header.textContent = 'Таблица случайных чисел';
+        document.body.prepend(header);
+
+        const btn = document.createElement('button');
+        btn.textContent = 'Сгенерировать числа';
+        btn.style.padding = '20px 35px';
+        btn.style.fontSize = '20px';
+        btn.style.cursor = 'pointer';
+        btn.style.display = 'block';
+        header.after(btn);
+
+        const table = document.getElementById('myTable');
+        const initialData = [
+            [3, 7, 5, 51, 44],
+            [8, 2, 1, 51, 44],
+            [51, 44, 81, 12, 82],
+            [8, 2, 1, 51, 44],
+            [3, 7, 5, 51, 44],
+            [51, 44, 81, 12, 82]
+        ];
+        function updateCellStyle(cell, value) {
+            cell.textContent = value;
+            if (value > 50) {
+                cell.style.backgroundColor = 'orange';
+            } else {
+                cell.style.backgroundColor = '';
+            }
+        }
+        initialData.forEach(rowData => {
+            const tr = document.createElement('tr');
+            rowData.forEach(value => {
+                const th = document.createElement('th');
+                updateCellStyle(th, value);
+                tr.appendChild(th);
+            });
+            table.appendChild(tr);
+        });
+
+        function getRandomNumber() {
+            return Math.floor(Math.random() * 100);
+        }
+
+        btn.addEventListener('click', function() {
+            const cells = document.querySelectorAll('#myTable th');
+            cells.forEach(cell => {
+                const newValue = getRandomNumber();
+                updateCellStyle(cell, newValue);
+            });
+        });
+    </script>
+</body>
+</html>
